@@ -291,7 +291,7 @@ export function UpdateCard() {
         {info?.mode === "docker" && info.has_update && (
           <p className="text-xs text-muted-foreground">
             {swt("interface.m1617")}<span className="font-mono"> docker compose up -d </span>
-            {swt("interface.m1618")}<span className="font-mono"> docker compose pull artex &amp;&amp; docker compose up -d artex</span>。
+            {swt("interface.m1618")}<span className="font-mono"> docker compose up -d --build scopeweaver</span>。
           </p>
         )}
 
