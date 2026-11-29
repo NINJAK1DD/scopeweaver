@@ -171,8 +171,8 @@ cp config.example.json config.json   # fill in the database connection
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   启动日志中的 `[config] Configuration file:` 行会显示实际使用的文件。`SCOPEWEAVER_CONFIG`可指定其他文件，`ARTEX_PG_DSN` 或 `database.dsn` 优先于各字段。示例中的 `database.password` 为空；若服务器要求密码认证，请填入刚才验证过的密码（或保留 `PGPASSWORD`/pgpass 等已可用的方式）。切勿分享密码、完整 DSN 或配置文件。
-6. 若 `skill_dir` 复制了 `/opt/scopeweaver/skills` 等 Unix 路径，请设为 `""` 或删除该字段，以使用相邻的 `skills\` 文件夹；刻意设置的自定义路径请保留。`ARTEX_SKILL_DIR` 优先于配置，若 `[config] Skill directory:` 日志行仍显示错误路径，请检查该环境变量。
+   启动日志中的 `[config] Configuration file:` 行会显示实际使用的文件。`SCOPEWEAVER_CONFIG`可指定其他文件，`SCOPEWEAVER_PG_DSN` 或 `database.dsn` 优先于各字段。示例中的 `database.password` 为空；若服务器要求密码认证，请填入刚才验证过的密码（或保留 `PGPASSWORD`/pgpass 等已可用的方式）。切勿分享密码、完整 DSN 或配置文件。
+6. 若 `skill_dir` 复制了 `/opt/scopeweaver/skills` 等 Unix 路径，请设为 `""` 或删除该字段，以使用相邻的 `skills\` 文件夹；刻意设置的自定义路径请保留。`SCOPEWEAVER_SKILL_DIR` 优先于配置，若 `[config] Skill directory:` 日志行仍显示错误路径，请检查该环境变量。
 7. 运行 `.\start.bat`。启动时若所配置的数据库不存在可能会建立它，并初始化其结构，因此 `dbname` 必须准确；切勿指向无关或生产数据库。早期的 `Listening on` 横幅本身不代表已就绪：请等到 `http://localhost:8787/api/health` 有响应或界面打开。新数据库会显示 `/setup`；若现有安装意外显示 `/setup`，请先停止并重新确认配置来源与 `dbname`，不要重置任何数据。
 
 应用程序内更新只替换可执行文件，不会更新 `config.example.json`、文档或现有的 `config.json`。
@@ -190,7 +190,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 ./start.sh
 ```
 
@@ -213,12 +213,12 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
 
 
 
-UPX 封装的自解压缩可执行文件可能与部分 Linux 核心、虚拟化或安全政策冲突，因此默认停用 UPX。使用 `ARTEX_TARGETS` 指定目标，并仅在确认目标兼容后明确加入 `--upx`：
+UPX 封装的自解压缩可执行文件可能与部分 Linux 核心、虚拟化或安全政策冲突，因此默认停用 UPX。使用 `SCOPEWEAVER_TARGETS` 指定目标，并仅在确认目标兼容后明确加入 `--upx`：
 
 
 
 ```bash
-ARTEX_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -333,7 +333,7 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 # restart ./start.sh
 ```
 
@@ -351,7 +351,7 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
 
 Claude Code、Codex 与 Pi 可通过[智能体适配器](docs/zh-Hans/agent-adapter.md)创建任务，读取进度、覆盖率与发现。Claude Code／Codex 使用本地 stdio MCP；Pi 使用原生扩展功能。默认允许读取；创建任务及暂停／继续需通过配置明确启用。适配器使用既有的已验证 API，不会改变 ScopeWeaver 内部智能体与模型配置。
 
-**数据库**（`config.json`，或以环境变量 `ARTEX_PG_DSN` 覆写）：
+**数据库**（`config.json`，或以环境变量 `SCOPEWEAVER_PG_DSN` 覆写）：
 
 
 
@@ -405,7 +405,7 @@ Claude Code、Codex 与 Pi 可通过[智能体适配器](docs/zh-Hans/agent-adap
 
 
 
-- 后端：`go run ./cmd/artex`（不加 `-tags embedui` 时不会内嵌前端）
+- 后端：`go run ./cmd/scopeweaver`（不加 `-tags embedui` 时不会内嵌前端）
 - 前端：`cd web && npm run dev`（`/api` 反向代理至后端，支持热重新加载）
 - 测试：`go test ./...`
 - 模拟预览（无后端）：`cd web && NEXT_PUBLIC_MOCK=1 npm run dev`

@@ -213,12 +213,12 @@ cp config.example.json config.json   # 데이터베이스 연결 정보 입력
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   시작 로그의 `[config] Configuration file:` 줄이 실제 사용 중인 파일을 보여 줍니다. `SCOPEWEAVER_CONFIG`가 다른 파일을 선택할 수 있고, `ARTEX_PG_DSN` 또는 `database.dsn`이 필드보다
+   시작 로그의 `[config] Configuration file:` 줄이 실제 사용 중인 파일을 보여 줍니다. `SCOPEWEAVER_CONFIG`가 다른 파일을 선택할 수 있고, `SCOPEWEAVER_PG_DSN` 또는 `database.dsn`이 필드보다
    우선합니다. 예제의 `database.password`는 비어 있습니다. 서버가 비밀번호 인증을 요구하면 방금 확인한
    비밀번호를 넣으세요(또는 `PGPASSWORD`/pgpass처럼 이미 동작하는 방식을 유지). 비밀번호, 전체 DSN, 설정
    파일은 공유하지 마세요.
 6. `skill_dir`에 `/opt/scopeweaver/skills` 같은 Unix 경로를 복사했다면 `""`로 비우거나 필드를 제거해
-   옆의 `skills\` 폴더를 쓰게 하세요. 의도한 사용자 지정 경로는 유지하세요. `ARTEX_SKILL_DIR`이 설정보다
+   옆의 `skills\` 폴더를 쓰게 하세요. 의도한 사용자 지정 경로는 유지하세요. `SCOPEWEAVER_SKILL_DIR`이 설정보다
    우선하므로, `[config] Skill directory:` 로그 줄이 여전히 잘못된 경로라면 이 환경 변수를 확인하세요.
 7. `.\start.bat`를 실행하세요. 시작 과정에서 설정된 데이터베이스가 없으면 만들 수 있고 스키마를
    초기화하므로 `dbname`이 정확해야 합니다. 관련 없는 데이터베이스나 운영 데이터베이스를 가리키지 마세요.
@@ -237,7 +237,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) 빌드 (embedui 태그가 프런트엔드를 내장)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 ./start.sh
 ```
 
@@ -256,11 +256,11 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
 ```
 
 UPX로 압축한 자가 압축 해제 바이너리는 일부 Linux 커널·가상화·보안 정책과 충돌할 수 있어 기본으로
-꺼져 있습니다. 대상을 바꾸려면 `ARTEX_TARGETS`를 쓰고, 대상이
+꺼져 있습니다. 대상을 바꾸려면 `SCOPEWEAVER_TARGETS`를 쓰고, 대상이
 호환됨을 확인했을 때만 `--upx`를 명시적으로 넘기세요.
 
 ```bash
-ARTEX_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -368,7 +368,7 @@ cp -r <풀어낸_디렉터리>/skills ./ && cp <풀어낸_디렉터리>/scopewea
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 # ./start.sh 재시작
 ```
 
@@ -383,7 +383,7 @@ Claude Code, Codex와 Pi는 [에이전트 어댑터](docs/ko/agent-adapter.md)�
 Pi는 전용 확장을 사용합니다. 기본값은 읽기 전용이며, 작업 생성과 일시정지·재개는 설정에서
 명시적으로 활성화합니다. 기존 인증 API를 사용하고 ScopeWeaver 내부 에이전트와 모델 설정을 유지합니다.
 
-**데이터베이스** (`config.json`, 또는 환경 변수 `ARTEX_PG_DSN`으로 덮어쓰기):
+**데이터베이스** (`config.json`, 또는 환경 변수 `SCOPEWEAVER_PG_DSN`으로 덮어쓰기):
 
 ```json
 {
@@ -443,7 +443,7 @@ LLM을 쓰며, 바인딩이 없으면 전역 활성 설정을 씁니다. 재검�
 ./dev.sh    # 백엔드(:8787) + 트래픽 프록시(:8788) + 프런트엔드 next dev(:5173) → http://localhost:5173
 ```
 
-- 백엔드: `go run ./cmd/artex` (`-tags embedui` 없이 실행하면 프런트엔드는 내장되지 않음)
+- 백엔드: `go run ./cmd/scopeweaver` (`-tags embedui` 없이 실행하면 프런트엔드는 내장되지 않음)
 - 프런트엔드: `cd web && npm run dev` (`/api`는 백엔드로 리버스 프록시, 핫 리로드 포함)
 - 테스트: `go test ./...`
 - Mock 미리보기(백엔드 없이): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`

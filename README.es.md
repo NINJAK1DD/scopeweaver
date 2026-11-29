@@ -210,13 +210,13 @@ supervisor reintenta (de 1 s hasta 60 s). Cambiar solo el puerto no instala ni i
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
    La línea de registro de arranque `[config] Configuration file:` indica el archivo en uso.
-   `SCOPEWEAVER_CONFIG` puede seleccionar otro archivo, y `ARTEX_PG_DSN` o
+   `SCOPEWEAVER_CONFIG` puede seleccionar otro archivo, y `SCOPEWEAVER_PG_DSN` o
    `database.dsn` tienen prioridad sobre los campos. El `database.password` del ejemplo está vacío; si el
    servidor exige autenticación por contraseña, pon la contraseña que acabas de probar (o conserva un
    mecanismo que ya funcione, como `PGPASSWORD`/pgpass). Nunca compartas contraseñas, DSN completos ni el
    archivo de configuración.
 6. Si `skill_dir` contiene una ruta Unix copiada como `/opt/scopeweaver/skills`, déjalo en `""` o elimínalo
-   para usar la carpeta `skills\` contigua; conserva una ruta personalizada intencionada. `ARTEX_SKILL_DIR`
+   para usar la carpeta `skills\` contigua; conserva una ruta personalizada intencionada. `SCOPEWEAVER_SKILL_DIR`
    tiene prioridad sobre la configuración: revísala si la línea `[config] Skill directory:` sigue mostrando
    una ruta incorrecta.
 7. Ejecuta `.\start.bat`. El arranque puede crear la base de datos configurada si falta e inicializa su
@@ -238,7 +238,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 ./start.sh
 ```
 
@@ -256,10 +256,10 @@ Los archivos incluyen `THIRD_PARTY_NOTICES.txt`; las imágenes de contenedor con
 ```
 
 Los binarios autoextraíbles comprimidos con UPX pueden ser incompatibles con algunos kernels Linux, virtualización o políticas de
-seguridad, por lo que UPX está desactivado por defecto. Configura destinos con `ARTEX_TARGETS` y pasa `--upx` explícitamente cuando hayas confirmado la compatibilidad del destino:
+seguridad, por lo que UPX está desactivado por defecto. Configura destinos con `SCOPEWEAVER_TARGETS` y pasa `--upx` explícitamente cuando hayas confirmado la compatibilidad del destino:
 
 ```bash
-ARTEX_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -368,7 +368,7 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 # restart ./start.sh
 ```
 
@@ -384,7 +384,7 @@ nativa. Las lecturas están activadas por defecto; la creación y pausa/reanudac
 mediante configuración. El adaptador usa la API autenticada existente y conserva los agentes internos
 y la configuración de modelos de ScopeWeaver.
 
-**Base de datos** (`config.json` o sustituir con la variable de entorno `ARTEX_PG_DSN`):
+**Base de datos** (`config.json` o sustituir con la variable de entorno `SCOPEWEAVER_PG_DSN`):
 
 ```json
 {
@@ -444,7 +444,7 @@ El modo demostración solo produce registros simulados claramente etiquetados y 
 ./dev.sh    # backend(:8787) + traffic proxy(:8788) + frontend next dev(:5173) → http://localhost:5173
 ```
 
-- Backend: `go run ./cmd/artex` (sin `-tags embedui`, el frontend no se integra)
+- Backend: `go run ./cmd/scopeweaver` (sin `-tags embedui`, el frontend no se integra)
 - Frontend: `cd web && npm run dev` (`/api` se redirige al backend mediante proxy inverso, con recarga en caliente)
 - Pruebas: `go test ./...`
 - Vista previa simulada (sin backend): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`

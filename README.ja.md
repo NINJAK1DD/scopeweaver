@@ -179,12 +179,12 @@ cp config.example.json config.json   # fill in the database connection
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   起動ログの `[config] Configuration file:` 行が使用中のファイルを示します。`SCOPEWEAVER_CONFIG`で別のファイルが選ばれることがあり、`ARTEX_PG_DSN` または `database.dsn` は各項目より
+   起動ログの `[config] Configuration file:` 行が使用中のファイルを示します。`SCOPEWEAVER_CONFIG`で別のファイルが選ばれることがあり、`SCOPEWEAVER_PG_DSN` または `database.dsn` は各項目より
    優先されます。サンプルの `database.password` は空です。サーバーがパスワード認証を求める場合は、確認した
    パスワードを設定してください（または `PGPASSWORD`/pgpass など動作中の方式を維持）。パスワード、完全な DSN、
    設定ファイルは共有しないでください。
 6. `skill_dir` に `/opt/scopeweaver/skills` などの Unix パスをコピーしていた場合は、`""` にするか項目を削除して
-   隣の `skills\` フォルダーを使わせます。意図したカスタムパスは残してください。`ARTEX_SKILL_DIR` は設定より
+   隣の `skills\` フォルダーを使わせます。意図したカスタムパスは残してください。`SCOPEWEAVER_SKILL_DIR` は設定より
    優先されるため、`[config] Skill directory:` のログ行がまだ誤ったパスならこの環境変数を確認します。
 7. `.\start.bat` を実行します。起動時に設定先のデータベースがなければ作成されることがあり、スキーマも
    初期化されるため、`dbname` は正確である必要があります。無関係なデータベースや本番データベースを指さないで
@@ -204,7 +204,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 ./start.sh
 ```
 
@@ -220,10 +220,10 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
 # output: dist/scopeweaver-0.3.3-*.zip
 ```
 
-UPX の自己展開バイナリは、一部の Linux カーネル、仮想化、安全方針と衝突する場合があるため、既定で無効です。`ARTEX_TARGETS` で対象を指定し、互換性を確認した場合のみ `--upx` を明示してください:
+UPX の自己展開バイナリは、一部の Linux カーネル、仮想化、安全方針と衝突する場合があるため、既定で無効です。`SCOPEWEAVER_TARGETS` で対象を指定し、互換性を確認した場合のみ `--upx` を明示してください:
 
 ```bash
-ARTEX_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -323,7 +323,7 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 # restart ./start.sh
 ```
 
@@ -337,7 +337,7 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
 
 Claude Code、Codex、Pi は[エージェントアダプター](docs/ja/agent-adapter.md)で、タスク作成、進捗・カバレッジ・検出事項の取得ができます。Claude Code/Codex はローカルの stdio MCP、Pi はネイティブ拡張を使います。読み取りは既定で有効、タスク作成と一時停止・再開は設定で明示的に有効にします。既存の認証付き API を使い、ScopeWeaver 内部のエージェントとモデル設定は維持します。
 
-**データベース**（`config.json`、または環境変数 `ARTEX_PG_DSN` で上書き）:
+**データベース**（`config.json`、または環境変数 `SCOPEWEAVER_PG_DSN` で上書き）:
 
 ```json
 {
@@ -380,7 +380,7 @@ Claude Code、Codex、Pi は[エージェントアダプター](docs/ja/agent-ad
 ./dev.sh    # backend(:8787) + traffic proxy(:8788) + frontend next dev(:5173) → http://localhost:5173
 ```
 
-- バックエンド: `go run ./cmd/artex`（`-tags embedui` なしではフロントエンドは埋め込まれない）
+- バックエンド: `go run ./cmd/scopeweaver`（`-tags embedui` なしではフロントエンドは埋め込まれない）
 - フロントエンド: `cd web && npm run dev`（`/api` はバックエンドへリバースプロキシし、ホットリロード対応）
 - テスト: `go test ./...`
 - モックプレビュー（バックエンド不要）: `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`

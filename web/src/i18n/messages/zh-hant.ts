@@ -12,7 +12,7 @@ export const app: Record<keyof typeof appSource, string> = {
   metaDescription: "由大語言模型驅動的自主滲透測試系統控制台",
   language: "語言",
   languageSelectAria: "選擇介面語言",
-  attribution: "ScopeWeaver (AGPL-3.0)",
+  attribution: "ScopeWeaver · AGPL-3.0 授權條款",
   notFoundTitle: "頁面未找到。",
   notFoundBody: "找不到您要訪問的頁面。",
   goHome: "返回首頁",

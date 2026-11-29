@@ -83,7 +83,7 @@ export function UpdateCard() {
   // Poll /api/health until the version changes.
   //
   // Require a changed version, not merely connectivity: the old version briefly starts during swapping
-  // to install artex.new and exits again. Connectivity alone would falsely report success.
+  // to install scopeweaver.new and exits again. Connectivity alone would falsely report success.
   const waitForNewVersion = React.useCallback(async (fromVersion: string) => {
     setRestarting(true);
     const deadline = Date.now() + RESTART_TIMEOUT_MS;

@@ -3229,7 +3229,7 @@ export const app: Record<keyof typeof appSource, string> = {
   "metaDescription": "Consola de un sistema autónomo de pruebas de penetración impulsado por LLM",
   "language": "Idioma",
   "languageSelectAria": "Seleccionar idioma de interfaz",
-  "attribution": "ScopeWeaver (AGPL-3.0)",
+  "attribution": "ScopeWeaver · Licencia AGPL-3.0",
   "notFoundTitle": "Página no encontrada.",
   "notFoundBody": "No se pudo encontrar la página que buscas.",
   "goHome": "Volver al inicio",

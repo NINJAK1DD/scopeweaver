@@ -12,7 +12,7 @@ export const app: Record<keyof typeof appSource, string> = {
   metaDescription: "LLM を活用する自律型ペネトレーションテストシステムのコンソール",
   language: "言語",
   languageSelectAria: "画面の言語を選択",
-  attribution: "ScopeWeaver (AGPL-3.0)",
+  attribution: "ScopeWeaver · AGPL-3.0 ライセンス",
   notFoundTitle: "ページが見つかりません。",
   notFoundBody: "お探しのページは見つかりませんでした。",
   goHome: "ホームに戻る",
