@@ -31,13 +31,6 @@
   src: url("../fonts/jetbrains-mono-latin-wght.woff2") format("woff2");
 }
 
-/* Cross-document view transitions for smooth locale navigation */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
 :root {
   color-scheme: light;
 
