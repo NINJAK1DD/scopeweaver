@@ -648,21 +648,6 @@ section[id],
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 10px 28px color-mix(in oklab, var(--ink) 14%, transparent);
-  opacity: 1;
-  transition: opacity var(--duration-fast) var(--ease),
-    transform var(--duration-fast) var(--ease);
-}
-@starting-style {
-  .language-menu[open] .language-options {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @starting-style {
-    .language-menu[open] .language-options {
-      transform: translateY(-0.25rem);
-    }
-  }
 }
 .language-menu:not([open]) .language-options {
   display: none;
@@ -671,7 +656,7 @@ section[id],
   display: flex;
   align-items: center;
   min-inline-size: var(--target-size);
-  min-block-size: var(--target-size);
+  min-block-size: max(var(--target-size), 2.8125rem);
   padding-inline: 0.75rem;
   padding-block: 0.5rem;
   border-radius: var(--radius-sm);
